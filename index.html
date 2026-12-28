@@ -1,0 +1,385 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: FSL-1.1-ALv2 -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Zoner by Hexagonal.io — Enforce your codebase's real architecture</title>
+<meta name="description" content="Zoner is an architecture-aware linter and local MCP server built in Rust. Coding agents capture, verify, and enforce real architectural boundaries and conventions with deterministic checks.">
+<link rel="icon" type="image/svg+xml" href="assets/zoner-icon-dark.svg">
+<link rel="stylesheet" href="assets/zoner.css">
+<script type="module" src="assets/zoner.js"></script>
+</head>
+<body>
+<div class="page marked" id="top">
+  <header class="masthead">
+    <div class="wrap masthead-row">
+      <p class="lockup">
+        <a class="masthead-home" href="#top" aria-label="Zoner, top of page">
+          <span class="wordmark-frame">
+            <img class="wordmark" src="assets/zoner-combined-dark.svg" alt="Zoner" width="760" height="224">
+          </span>
+        </a>
+        <span class="by">by hexagonal.io</span>
+      </p>
+      <nav aria-label="Primary">
+        <a href="#specimen">Specimen</a>
+        <a href="#install">Install</a>
+        <a href="#how-it-works">How it works</a>
+        <a href="#languages">Languages</a>
+        <a href="https://github.com/io-hexagonal/zoner">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="hero-words">
+        <p class="eyebrow">Rust engine · CLI &amp; local MCP server</p>
+        <h1 id="hero-heading">Enforce your codebase's real architecture.</h1>
+        <p class="lede">Zoner is an architecture-aware linter and local MCP server built in Rust. Coding agents capture, verify, and enforce your real architectural boundaries and conventions with deterministic checks—zero LLM or network calls at check time.</p>
+        <div class="actions">
+          <a class="btn light" href="#install">Install Zoner</a>
+          <a class="btn light-quiet" href="https://github.com/io-hexagonal/zoner">View on GitHub</a>
+        </div>
+        <p class="note">Deterministic &amp; local. Built for Claude Code, Codex, Antigravity, Cursor, Gemini CLI, VS Code, and CI. Source-available under <a href="https://github.com/io-hexagonal/zoner/blob/main/LICENSE.md">FSL-1.1-ALv2</a>.</p>
+      </div>
+
+      <figure class="hero-art" aria-label="Hexagonal architectural rings showing allowed inward dependencies and a blocked domain to infrastructure import">
+        <svg class="schematic" viewBox="0 0 560 480" role="img" aria-labelledby="schematic-title">
+          <title id="schematic-title">Architectural boundary enforcement: adapters depend on application and domain; domain cannot import infrastructure.</title>
+          <g class="schematic-rings">
+            <polygon class="ring-outer" points="240,44 420,144 420,336 240,436 60,336 60,144"/>
+            <polygon class="ring-mid" points="240,104 366,174 366,306 240,376 114,306 114,174"/>
+            <polygon class="ring-inner" points="240,164 312,204 312,276 240,316 168,276 168,204"/>
+          </g>
+          <g class="schematic-axes">
+            <line x1="60" y1="144" x2="114" y2="174"/>
+            <line x1="420" y1="144" x2="366" y2="174"/>
+            <line x1="60" y1="336" x2="114" y2="306"/>
+            <line x1="420" y1="336" x2="366" y2="306"/>
+          </g>
+          <g class="schematic-edges">
+            <path class="edge-ok" d="M 86 240 L 158 240"/>
+            <polygon class="edge-arrow-ok" points="164,240 154,235 154,245"/>
+            <path class="edge-ok" d="M 240 408 L 240 326"/>
+            <polygon class="edge-arrow-ok" points="240,320 235,330 245,330"/>
+            <path class="edge-blocked" d="M 312 240 L 434 240"/>
+            <circle class="node-ember" cx="392" cy="240" r="16"/>
+            <line class="edge-cut" x1="385" y1="233" x2="399" y2="247"/>
+            <line class="edge-cut" x1="399" y1="233" x2="385" y2="247"/>
+          </g>
+          <g class="schematic-labels">
+            <text class="label-layer" x="240" y="82" text-anchor="middle">ADAPTERS · INFRA</text>
+            <text class="label-layer" x="240" y="140" text-anchor="middle">APPLICATION</text>
+            <text class="label-core" x="240" y="234" text-anchor="middle">DOMAIN</text>
+            <text class="label-sub" x="240" y="256" text-anchor="middle">pure core</text>
+            <text class="label-ok" x="86" y="226" text-anchor="start">allowed</text>
+            <text class="label-ok" x="252" y="396" text-anchor="start">inward</text>
+            <rect class="rule-pill" x="358" y="182" width="176" height="26" rx="13"/>
+            <text class="label-rule" x="446" y="199" text-anchor="middle">arch/layer-violation</text>
+            <rect class="sub-pill" x="378" y="270" width="136" height="24" rx="12"/>
+            <text class="label-sub-blocked" x="446" y="286" text-anchor="middle">domain → infra</text>
+          </g>
+        </svg>
+      </figure>
+    </section>
+
+    <section class="wrap product" id="specimen" aria-labelledby="specimen-heading">
+      <h2 id="specimen-heading">Caught before review, fixed in the loop</h2>
+      <figure class="specimen" aria-label="Sample MCP exchange showing zoner_capture, zoner_accept, zoner_check, and CI verification">
+        <div class="specimen-stage">
+          <div class="glass">
+            <p class="window-bar" aria-hidden="true">
+              <i></i><i></i><i></i>
+              <span><img src="assets/zoner-icon-light.svg" alt="" width="16" height="16">zoner mcp · stdio</span>
+            </p>
+            <div class="glass-content">
+              <div class="specimen-head">
+                <div>
+                  <p class="specimen-title">Agent loop &amp; CI gate</p>
+                  <p class="sub">Local Rust daemon. Warm dependency graph. Zero network calls.</p>
+                </div>
+                <div class="specimen-tabs" role="tablist" aria-label="Specimen stage filter">
+                  <button type="button" role="tab" aria-selected="true" data-stage-filter="all">Full loop</button>
+                  <button type="button" role="tab" aria-selected="false" data-stage-filter="capture">Capture</button>
+                  <button type="button" role="tab" aria-selected="false" data-stage-filter="check">Check</button>
+                  <button type="button" role="tab" aria-selected="false" data-stage-filter="ci">CI</button>
+                </div>
+              </div>
+
+              <div class="exchange-stage" data-stage="capture">
+                <div class="app-row">
+                  <span class="name">
+                    <code>zoner_capture</code> <span class="arrow">→</span> <code>zoner_accept</code>
+                    <span class="use">triage · survey · verify · lock</span>
+                  </span>
+                  <span class="pill use">Verified · 14 baselined</span>
+                </div>
+                <ul class="ledger">
+                  <li>
+                    <span class="seen">Measured codebase graph</span>
+                    <span class="measure">412 files · 1,284 edges</span>
+                  </li>
+                  <li>
+                    <span class="seen">Boundary &amp; placement rules gated</span>
+                    <span class="measure">6 rules · .zoner/zoner.lock</span>
+                  </li>
+                  <li>
+                    <span class="seen">Default agent acceptance severity</span>
+                    <span class="measure">warn (error after zoner rules attest)</span>
+                  </li>
+                </ul>
+              </div>
+
+              <div class="exchange-stage finding" data-stage="check">
+                <div class="app-row">
+                  <span class="name">
+                    <code>zoner_check</code>
+                    <span class="use">paths: ["src/domain/order.ts"]</span>
+                  </span>
+                  <span class="pill likely">1 error</span>
+                </div>
+                <pre class="diag-code"><code><span class="diag-loc">src/domain/order.ts:14:1</span> <span class="diag-err">ERROR</span> <span class="diag-rule">arch/layer-violation</span>
+`domain` must not import `infra/postgres`
+<span class="diag-chain">[chain: src/domain/order.ts:14 → src/infra/postgres/client.ts]</span></code></pre>
+                <div class="reading-help">
+                  <span class="who">FIX:</span>
+                  <p class="ask">Declare an <code>OrderRepository</code> port in <code>src/domain/ports.ts</code> and move the Postgres import into <code>src/infra/postgres/</code>.</p>
+                </div>
+                <p class="summary-line"><code>zoner: 1 error, 0 warnings (14 baselined, 0 suppressed); 1/1 shown; 412 files checked</code></p>
+              </div>
+
+              <div class="exchange-stage ci-stage" data-stage="ci">
+                <div class="app-row">
+                  <span class="name">
+                    <code>$ zoner check --frozen</code>
+                    <span class="use">CI verification after agent applies the fix</span>
+                  </span>
+                  <span class="pill ok">exit 0</span>
+                </div>
+                <p class="summary-line"><code>zoner: 0 errors, 0 warnings (14 baselined, 0 suppressed); 412 files checked</code></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </figure>
+
+      <dl class="claims">
+        <div>
+          <dt>Exact locations and fixes</dt>
+          <dd>Every diagnostic names the file, line, rule ID, import chain, and an imperative <code>FIX:</code> instruction your agent acts on directly.</dd>
+        </div>
+        <div>
+          <dt>Locked for CI</dt>
+          <dd><code>zoner check --frozen</code> verifies <code>.zoner/zoner.lock</code> and fails only on new error findings while existing debt stays baselined.</dd>
+        </div>
+        <div>
+          <dt>Warm, deterministic, local</dt>
+          <dd><code>zoner mcp</code> keeps facts and the dependency graph warm in memory. Checks never call an LLM or leave your machine.</dd>
+        </div>
+      </dl>
+      <a class="onward" href="https://github.com/io-hexagonal/zoner/blob/main/docs/10-mcp-interface.md">Read the MCP reference →</a>
+    </section>
+
+    <section class="wrap section" id="install" aria-labelledby="install-heading">
+      <h2 id="install-heading">Download &amp; install</h2>
+      <p class="section-lede">Install the native binary for macOS, Linux, or Windows, run directly through Node.js, or build from source with Cargo.</p>
+
+      <div class="glass install-window">
+        <p class="window-bar" aria-hidden="true">
+          <i></i><i></i><i></i>
+          <span>
+            <span class="window-brand-frame">
+              <img src="assets/zoner-combined-light.svg" alt="" width="760" height="224">
+            </span>
+            <span class="window-bar-sep">·</span>
+            <span>install</span>
+          </span>
+        </p>
+        <div class="glass-content install-tabs" data-install-tabs>
+          <div class="tab-bar" role="tablist" aria-label="Install methods">
+            <button type="button" role="tab" id="tab-unix" aria-controls="panel-unix" aria-selected="true" tabindex="0">macOS / Linux</button>
+            <button type="button" role="tab" id="tab-windows" aria-controls="panel-windows" aria-selected="false" tabindex="-1">Windows (PowerShell)</button>
+            <button type="button" role="tab" id="tab-npx" aria-controls="panel-npx" aria-selected="false" tabindex="-1">Node.js / npx</button>
+            <button type="button" role="tab" id="tab-source" aria-controls="panel-source" aria-selected="false" tabindex="-1">From source</button>
+          </div>
+
+          <div class="install-panel" role="tabpanel" id="panel-unix" aria-labelledby="tab-unix">
+            <h3 class="panel-label">macOS / Linux</h3>
+            <div class="command-row">
+              <pre class="command-pre"><code id="cmd-unix">curl --proto '=https' --tlsv1.2 -LsSf https://github.com/io-hexagonal/zoner/releases/latest/download/zoner-setup.sh | sh</code></pre>
+              <button type="button" class="btn quiet copy-btn" data-copy-target="cmd-unix">Copy</button>
+            </div>
+            <p class="panel-note">Downloads the platform archive, verifies its SHA-256 checksum before unpacking, installs to <code>~/.local/bin</code>, and runs <code>zoner setup --global</code>. Pass <code>--no-agents</code> or <code>--no-setup</code> after <code>sh -s --</code> to opt out.</p>
+          </div>
+
+          <div class="install-panel" role="tabpanel" id="panel-windows" aria-labelledby="tab-windows">
+            <h3 class="panel-label">Windows (PowerShell)</h3>
+            <div class="command-row">
+              <pre class="command-pre"><code id="cmd-windows">powershell -ExecutionPolicy Bypass -c "irm https://github.com/io-hexagonal/zoner/releases/latest/download/zoner-setup.ps1 | iex"</code></pre>
+              <button type="button" class="btn quiet copy-btn" data-copy-target="cmd-windows">Copy</button>
+            </div>
+            <p class="panel-note">Verifies SHA-256 and refuses to install on mismatch, installs to <code>%LOCALAPPDATA%\Programs\zoner\bin</code>, and runs <code>zoner setup --global</code>. Windows binaries are unsigned in 0.1 and verifiable via GitHub release attestations.</p>
+          </div>
+
+          <div class="install-panel" role="tabpanel" id="panel-npx" aria-labelledby="tab-npx">
+            <h3 class="panel-label">Node.js / npx</h3>
+            <div class="command-row">
+              <pre class="command-pre"><code id="cmd-npx">npx -y zoner@latest setup --global</code></pre>
+              <button type="button" class="btn quiet copy-btn" data-copy-target="cmd-npx">Copy</button>
+            </div>
+            <p class="panel-note">Requires Node.js 20+. Pulls the prebuilt native binary for your platform and configures installed user-scope agents with zero global Rust toolchain.</p>
+          </div>
+
+          <div class="install-panel" role="tabpanel" id="panel-source" aria-labelledby="tab-source">
+            <h3 class="panel-label">From source</h3>
+            <div class="command-row">
+              <pre class="command-pre"><code id="cmd-source">git clone https://github.com/io-hexagonal/zoner
+cd zoner
+cargo install --path crates/zoner</code></pre>
+              <button type="button" class="btn quiet copy-btn" data-copy-target="cmd-source">Copy</button>
+            </div>
+            <p class="panel-note">Builds the native Rust binary directly from the repository into <code>~/.cargo/bin</code> using the pinned Rust toolchain.</p>
+          </div>
+
+          <span class="visually-hidden" aria-live="polite" data-copy-status></span>
+        </div>
+      </div>
+
+      <dl class="install-notes">
+        <div>
+          <dt>SHA-256 verification</dt>
+          <dd>The installer scripts download the release archive alongside its <code>.sha256</code> file and fail closed—writing nothing—if the digest does not match or no SHA-256 tool is present. Prebuilt binaries ship for 8 targets across macOS, Linux (glibc &amp; musl), and Windows (x64 &amp; arm64).</dd>
+        </div>
+        <div>
+          <dt><code>--global</code> user-scope setup</dt>
+          <dd><code>zoner setup --global</code> connects every supported agent installed for your user (Codex, Cursor, Gemini CLI, VS Code) without touching trust settings or shell profiles, and the shell installers also register Claude Code via <code>claude mcp add --scope user</code>.</dd>
+        </div>
+        <div>
+          <dt><code>zoner setup</code> project setup</dt>
+          <dd>Inside any repository, run <code>zoner setup</code> to add the project MCP configuration, agent instructions, and the <code>zoner-architecture</code> skill, then open your agent and say <strong>"set up zoner"</strong>.</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="wrap closing" id="how-it-works" aria-labelledby="steps-heading">
+      <h2 id="steps-heading">How it works</h2>
+      <ol class="steps">
+        <li>
+          <b>Connect your agent</b>
+          <span>Run <code>zoner setup</code> in your repository (or <code>zoner setup --global</code> user-wide) to wire Claude Code, Codex, Antigravity, Cursor, Gemini CLI, or VS Code over local stdio MCP.</span>
+        </li>
+        <li>
+          <b>Say "set up zoner"</b>
+          <span>Your agent explores the repo and proposes real boundaries through <code>zoner_capture</code>. Zoner measures exact counts, gates every claim, accepts verified rules via <code>zoner_accept</code>, baselines existing debt, and locks <code>.zoner/zoner.lock</code>.</span>
+        </li>
+        <li>
+          <b>Enforce on every edit &amp; in CI</b>
+          <span>Your agent calls <code>zoner_check</code> after edits and applies each <code>FIX:</code> instruction. In CI, <code>zoner check --frozen</code> enforces the locked specification and fails only on new errors.</span>
+        </li>
+      </ol>
+    </section>
+
+    <section class="wrap section" id="languages" aria-labelledby="languages-heading">
+      <h2 id="languages-heading">What it checks &amp; languages</h2>
+      <p class="section-lede">One architecture model across languages, powered by native parsers and deterministic dependency-graph evaluation—never spawning compiler subprocesses at check time.</p>
+
+      <div class="capabilities-grid">
+        <div class="capability-col">
+          <h3>Supported languages</h3>
+          <ul class="rows">
+            <li>
+              <span class="name">TypeScript &amp; JavaScript<span class="note"><code>oxc</code> parser &amp; module resolver</span></span>
+              <span class="measure">0.1</span>
+            </li>
+            <li>
+              <span class="name">Python<span class="note"><code>ruff</code> parser (<code>ruff_python_parser</code>)</span></span>
+              <span class="measure">0.1</span>
+            </li>
+            <li>
+              <span class="name">Rust<span class="note"><code>tree-sitter</code> + <code>Cargo.toml</code> (in-process)</span></span>
+              <span class="measure">0.1</span>
+            </li>
+            <li>
+              <span class="name">Go<span class="note"><code>tree-sitter</code> + <code>go.mod</code></span></span>
+              <span class="measure">0.1</span>
+            </li>
+            <li>
+              <span class="name">Swift<span class="note"><code>tree-sitter</code> + <code>Package.swift</code></span></span>
+              <span class="measure"><span class="tag-pill">Launching alongside 0.1</span></span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="capability-col">
+          <h3>What Zoner checks</h3>
+          <ul class="plain-list">
+            <li><b>Dependency boundaries &amp; layers.</b> Enforce hexagonal, clean, layered, onion, or custom folder boundaries and allowed dependency directions.</li>
+            <li><b>Dependency cycles.</b> Detect circular module imports incrementally as files change.</li>
+            <li><b>Sibling module isolation.</b> Stop feature or sibling modules from reaching across each other's internals.</li>
+            <li><b>External package confinement.</b> Keep database, HTTP, and framework packages out of domain and core modules.</li>
+            <li><b>Naming &amp; file-placement conventions.</b> Verify structural naming and placement rules grounded in real repository evidence.</li>
+            <li><b>Baselines for gradual adoption.</b> Record existing debt in <code>.zoner/baseline.json</code> and allow narrow, reasoned suppressions so teams ratchet forward cleanly.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap section" id="principles" aria-labelledby="principles-heading">
+      <h2 id="principles-heading">Honest design principles</h2>
+      <dl class="principles">
+        <div>
+          <dt>Deterministic &amp; local</dt>
+          <dd><code>zoner check</code> and <code>zoner mcp</code> never call an LLM and never touch the network. Outputs are byte-stable across thread counts and cache states, with explicit exit codes (<code>0</code> clean, <code>1</code> new errors, <code>2</code> config/frozen mismatch, <code>3</code> internal error).</dd>
+        </div>
+        <div>
+          <dt>Evidence-first</dt>
+          <dd>Zoner computes every count and checks every claim against real code—never guessing silently. Agent-accepted captures and presets stay at <code>warn</code> (surfaced to agents as <code>HINT</code>) until a human reviews and promotes them to blocking errors with <code>zoner rules attest</code>.</dd>
+        </div>
+        <div>
+          <dt>Source-available (FSL-1.1-ALv2)</dt>
+          <dd>Full source on GitHub under the <a href="https://github.com/io-hexagonal/zoner/blob/main/LICENSE.md">Functional Source License 1.1</a>: free for internal engineering, education, research, and client services (anything except a competing commercial product). Every release converts to Apache-2.0 two years after publication.</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="wrap section resources" aria-labelledby="resources-heading">
+      <h2 id="resources-heading">Explore the repository</h2>
+      <ul class="resources-grid">
+        <li>
+          <a href="https://github.com/io-hexagonal/zoner">
+            <b>GitHub</b>
+            <span>Source code, releases, and issue tracker</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://github.com/io-hexagonal/zoner/blob/main/docs/README.md">
+            <b>Documentation</b>
+            <span>Vision, architecture, presets, and rule catalog</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://github.com/io-hexagonal/zoner/blob/main/docs/10-mcp-interface.md">
+            <b>MCP Reference</b>
+            <span>Tools, schemas, warm daemon, and client setup</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://github.com/io-hexagonal/zoner/blob/main/SECURITY.md">
+            <b>Security &amp; Privacy</b>
+            <span>Threat model, checksum verification, and reporting</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="wrap footer">
+    <p>Zoner by <a href="https://hexagonal.io">Hexagonal.io</a> · Source-available under <a href="https://github.com/io-hexagonal/zoner/blob/main/LICENSE.md">FSL-1.1-ALv2</a> (converts to Apache-2.0 after 2 years).</p>
+    <p>Static HTML, CSS, and vanilla ES modules. Zero trackers, zero external scripts.</p>
+  </footer>
+</div>
+</body>
+</html>
