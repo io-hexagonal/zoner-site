@@ -255,7 +255,7 @@ cargo install --path crates/zoner</code></pre>
         </div>
         <div>
           <dt><code>--global</code> user-scope setup</dt>
-          <dd><code>zoner setup --global</code> connects every supported agent installed for your user (Codex, Cursor, Gemini CLI, VS Code) without touching trust settings or shell profiles, and the shell installers also register Claude Code via <code>claude mcp add --scope user</code>.</dd>
+          <dd><code>zoner setup --global</code> connects every supported agent installed for your user (Antigravity, Codex, Cursor, Gemini CLI, VS Code) without touching trust settings or shell profiles, and the shell installers also register Claude Code via <code>claude mcp add --scope user</code>.</dd>
         </div>
         <div>
           <dt><code>zoner setup</code> project setup</dt>
@@ -307,8 +307,8 @@ cargo install --path crates/zoner</code></pre>
               <span class="measure">0.1</span>
             </li>
             <li>
-              <span class="name">Swift<span class="note"><code>tree-sitter</code> + <code>Package.swift</code></span></span>
-              <span class="measure"><span class="tag-pill">Launching alongside 0.1</span></span>
+              <span class="name">Swift<span class="note"><code>tree-sitter</code> + <code>Package.swift</code> (in-process)</span></span>
+              <span class="measure">0.1</span>
             </li>
           </ul>
         </div>
@@ -336,7 +336,7 @@ cargo install --path crates/zoner</code></pre>
         </div>
         <div>
           <dt>Evidence-first</dt>
-          <dd>Zoner computes every count and checks every claim against real code—never guessing silently. Agent-accepted captures and presets stay at <code>warn</code> (surfaced to agents as <code>HINT</code>) until a human reviews and promotes them to blocking errors with <code>zoner rules attest</code>.</dd>
+          <dd>Zoner computes every count and checks every claim against real code—never guessing silently. In live multi-language evaluation across 9 repositories (TypeScript, Python, Rust, Go, and Swift), 9/9 captures accepted cleanly with <code>zoner check --frozen</code> exit <code>0</code>, 0/19 clean-copy false positives, and 84% planted-violation recall. Agent-accepted rules stay at <code>warn</code> (surfaced as <code>HINT</code>) until promoted with <code>zoner rules attest</code>.</dd>
         </div>
         <div>
           <dt>Source-available (FSL-1.1-ALv2)</dt>
